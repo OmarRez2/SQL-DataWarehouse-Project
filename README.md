@@ -1,47 +1,71 @@
-# Data Warehouse and Analytics Project
+# SQL data warehouse project
 
-Welcome to the **Data Warehouse and Analytics Project** repository! 🚀  
-This project builds a modern data warehouse with SQL Server, from raw source data to analytics-ready insights. It is a hands-on portfolio project that follows industry best practices in data engineering and analytics.
+A guided learning project: a SQL Server warehouse built in bronze, silver and gold layers. It is in progress. So far the repository holds the script that creates the database and its three schemas.
+
+[Init script](Scripts/init_database.sql) · [Course](https://youtu.be/9GVqKuTVANE) · [License](LICENSE)
+
+I am following the [SQL Data Warehouse from Scratch](https://youtu.be/9GVqKuTVANE) course by **Data With Baraa**. The design comes from the course. I am building it to learn how a warehouse is put together, from raw files to tables ready for analysis.
+
+## Status
+
+| Part | Status |
+|---|---|
+| `DataWarehouse` database and the `bronze`, `silver` and `gold` schemas | Done |
+| CRM and ERP source CSV files in `Datasets/` | Next |
+| Bronze layer: tables and load scripts | Next |
+| Silver layer: cleaning and standardising | Next |
+| Gold layer: model for analysis | Next |
+| Quality checks in `Tests/` | Next |
+| Data model documentation in `Docs/` | Next |
+| SQL analysis of customers, products and sales trends | Next |
+
+## The plan
+
+```mermaid
+flowchart LR
+    A["CRM CSV files<br/>(planned)"] --> C["bronze<br/>schema created, loading planned"]
+    B["ERP CSV files<br/>(planned)"] --> C
+    C --> D["silver<br/>schema created, cleaning planned"]
+    D --> E["gold<br/>schema created, model planned"]
+    E --> F["SQL analysis<br/>(planned)"]
+```
+
+| Layer | What it will do |
+|---|---|
+| Bronze | Keep the data as it arrives from the CSV files. |
+| Silver | Clean it, fix quality problems and standardise it. |
+| Gold | Combine both sources into one model for analytical queries. |
+
+The scope is the latest data only. Keeping history is not part of the plan.
+
+## Run the init script
+
+> **Warning:** `init_database.sql` drops any existing database named `DataWarehouse`. It disconnects other users, rolls back their open transactions and permanently deletes all data in it. Back up anything you need first, and check which server you are connected to.
+
+You need SQL Server and permission to create databases.
+
+1. Open [`Scripts/init_database.sql`](Scripts/init_database.sql) in SQL Server Management Studio.
+2. Run the whole script.
+3. Check that `DataWarehouse` now has the `bronze`, `silver` and `gold` schemas. There are no tables yet.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| [`Datasets/`](Datasets/) | Placeholder only for now, for the source files |
+| [`Docs/`](Docs/) | Placeholder only for now, for the data model |
+| [`Scripts/`](Scripts/) | `init_database.sql`, which creates the database and schemas. Layer scripts will go here |
+| [`Tests/`](Tests/) | Placeholder only for now, for quality checks |
+| [`LICENSE`](LICENSE) | MIT License |
+
+## Finished warehouse work
+
+For a finished warehouse, see [Wide World Importers supply chain analytics](https://github.com/OmarRez2/wide-world-importers-supply-chain-analytics), our DEPI graduation project.
+
+## License
+
+[MIT License](LICENSE).
 
 ---
 
-## 🚀 Project Requirements
-
-### Building the Data Warehouse (Data Engineering)
-
-#### Objective
-Develop a modern data warehouse using SQL Server to consolidate sales data, enabling analytical reporting and informed decision-making.
-
-#### Specifications
-- **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
-- **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
-- **Integration**: Combine both sources into a single, user-friendly data model designed for analytical queries.
-- **Scope**: Focus on the latest dataset only; historization of data is not required.
-- **Documentation**: Provide clear documentation of the data model to support both business stakeholders and analytics teams.
-
----
-
-### BI: Analytics & Reporting (Data Analysis)
-
-#### Objective
-Develop SQL-based analytics to deliver detailed insights into:
-- **Customer Behavior**
-- **Product Performance**
-- **Sales Trends**
-
-These insights empower stakeholders with key business metrics, enabling strategic decision-making.
-
----
-
-## 🛡️ License
-
-This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and share this project with proper attribution.
-
-Built by following the [SQL Data Warehouse from Scratch](https://youtu.be/9GVqKuTVANE) course by **Data With Baraa**.
-
-## 🌟 About Me
-
-Hi there! I'm **Omar Rezk**, a Data Analyst & BI Developer based in Cairo, working with Power BI, SQL Server and Python.
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=google-chrome&logoColor=white)](https://omarrez2.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/OmarRez2)
+Built by [Omar Rezk](https://omarrez2.github.io) · [LinkedIn](https://www.linkedin.com/in/omar-rezk-70868b211/) · [More projects](https://omarrez2.github.io/projects/)
